@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a2b">
+<title>100LVL Buddy System | Admin Dashboard</title>
+<style>
+:root{--navy:#101a2b;--navy2:#17243a;--ink:#1c2940;--muted:#718096;--line:#e5eaf1;--bg:#f4f7fb;--white:#fff;--green:#159765;--green-bg:#e8f7f0;--blue:#3569c8;--blue-bg:#edf3ff;--amber:#b7791f;--amber-bg:#fff6e5;--red:#c34d56;--red-bg:#fff0f1;--shadow:0 12px 32px rgba(18,35,58,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:var(--navy);color:#fff;padding:25px 17px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;gap:12px;align-items:center;padding:2px 8px 28px}.brand-mark{height:42px;width:42px;border-radius:13px;background:linear-gradient(145deg,#6d8fe0,#3154a4);display:grid;place-items:center;font-weight:800;font-size:17px;box-shadow:0 7px 18px #0003}.brand strong{display:block;font-size:14px;letter-spacing:.07em}.brand small{color:#9eacc1;font-size:10px;letter-spacing:.14em}.nav-label{color:#7e8da4;font-size:10px;letter-spacing:.16em;font-weight:800;padding:10px 12px}.nav button{border:0;background:none;color:#aebbd0;width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border-radius:10px;margin:3px 0;font-weight:600;font-size:13px}.nav button.active,.nav button:hover{background:#ffffff14;color:#fff}.nav .ico{width:20px;text-align:center;font-size:17px}.side-note{margin-top:auto;padding:15px 13px;border:1px solid #ffffff1b;border-radius:13px;color:#aebbd0;font-size:11px}.side-note strong{display:block;color:white;margin-bottom:4px;font-size:12px}.main{margin-left:245px;padding:28px 36px 48px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.eyebrow{font-size:10px;letter-spacing:.16em;color:var(--blue);font-weight:800}.topbar h1{font-size:25px;margin:3px 0 0;letter-spacing:-.04em}.top-actions{display:flex;gap:9px;align-items:center}.avatar{height:36px;width:36px;border-radius:50%;background:#e7edfa;color:#34579d;display:grid;place-items:center;font-weight:800;font-size:12px}.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:9px 13px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:7px}.btn:hover{filter:brightness(.97)}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn.dark{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.green{background:var(--green);color:#fff;border-color:var(--green)}.btn.danger{color:var(--red);border-color:#f0d4d7;background:#fff}.btn.small{padding:6px 9px;font-size:11px}.welcome{background:linear-gradient(110deg,#172844,#253e68);color:white;border-radius:16px;padding:22px 25px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden;position:relative}.welcome:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff16;border-radius:50%;right:10%;top:-135px;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05}.welcome h2{margin:0 0 5px;font-size:19px}.welcome p{margin:0;color:#c3d0e2;font-size:12px}.welcome .tag{background:#ffffff17;border:1px solid #ffffff25;border-radius:9px;padding:9px 12px;font-size:11px;color:#e3eafa;white-space:nowrap;z-index:1}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:16px 17px;box-shadow:0 3px 12px #162b4505}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:700}.stat-icon{height:30px;width:30px;border-radius:9px;display:grid;place-items:center;background:var(--blue-bg);color:var(--blue);font-size:15px}.stat:nth-child(2) .stat-icon{background:#f3edff;color:#8254bd}.stat:nth-child(3) .stat-icon{background:var(--green-bg);color:var(--green)}.stat:nth-child(4) .stat-icon{background:var(--amber-bg);color:var(--amber)}.stat-num{font-size:27px;font-weight:800;letter-spacing:-.05em;margin-top:8px}.stat-sub{font-size:10px;color:#98a3b3}.content-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:17px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 12px #162b4505}.panel-head{padding:17px 18px 13px;display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h3{font-size:14px;margin:0}.panel-head p{font-size:10px;color:var(--muted);margin:3px 0 0}.tabs{display:flex;gap:4px;background:#f1f4f8;padding:4px;border-radius:9px}.tabs button{border:0;background:none;padding:7px 10px;border-radius:7px;font-size:10px;color:#738096;font-weight:800}.tabs button.active{background:white;color:var(--ink);box-shadow:0 1px 4px #0000000d}.toolbar{padding:0 18px 13px;display:flex;gap:8px}.search{flex:1;position:relative}.search span{position:absolute;left:11px;top:8px;color:#8a97a9}.search input{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px 9px 32px;outline:none;font-size:11px;background:#fbfcfe}.search input:focus,.field input:focus,.field select:focus{border-color:#8da8e0;box-shadow:0 0 0 3px #3569c814}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:550px}th{text-align:left;padding:10px 18px;background:#fafbfd;border-top:1px solid #f0f2f6;border-bottom:1px solid #edf0f4;color:#8994a4;font-size:9px;letter-spacing:.09em;text-transform:uppercase}td{padding:12px 18px;border-bottom:1px solid #f0f2f6;font-size:11px}tr:last-child td{border-bottom:0}.person{display:flex;align-items:center;gap:9px}.person-avatar{height:30px;width:30px;border-radius:9px;background:#edf2fc;color:#4969a6;display:grid;place-items:center;font-size:10px;font-weight:800}.person strong{display:block;font-size:11px}.person small{display:block;color:#96a0ae;font-size:9px}.status{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:800;background:#f1f3f6;color:#7b8797}.dot{width:6px;height:6px;border-radius:50%;background:#aab3c0}.status.paired{background:var(--green-bg);color:var(--green)}.status.paired .dot{background:#16a36b;box-shadow:0 0 0 3px #16a36b20}.status.available{background:var(--amber-bg);color:var(--amber)}.row-actions{display:flex;gap:5px}.empty{padding:28px;text-align:center;color:#8793a3;font-size:11px}.pair-list{padding:0 16px 16px}.pair-card{border:1px solid #e8edf2;border-radius:11px;padding:12px;margin-bottom:9px}.pair-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.pair-top strong{font-size:11px}.pair-members{display:grid;grid-template-columns:1fr 22px 1fr;align-items:center;gap:5px}.member{background:#f7f9fc;border-radius:8px;padding:9px;min-width:0}.member small{font-size:8px;color:#8995a5;display:block}.member strong{font-size:10px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.member span{font-size:9px;color:#8995a5}.link-icon{text-align:center;color:#18a06a}.pair-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.pair-foot small{font-size:9px;color:#8b97a6}.quick-panel{margin-top:16px;padding:16px}.quick-panel h3{font-size:13px;margin:0 0 5px}.quick-panel p{font-size:10px;color:var(--muted);margin:0 0 12px}.quick-actions{display:flex;gap:7px;flex-wrap:wrap}.page{display:none}.page.active{display:block}.full-panel{padding-bottom:10px}.directory-note{padding:12px 18px;color:#8793a3;font-size:10px}
+.directory-title{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;background:#fafbfd;border-bottom:1px solid #edf0f4;color:#758297;font-size:9px;letter-spacing:.1em}.directory-title span{background:#eaf0fa;color:#4264a2;border-radius:20px;padding:3px 7px;font-size:9px}.directory-rows{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:0}.directory-column{min-width:0}.directory-column+.directory-column{border-left:1px solid #edf0f4}.directory-column-head{display:flex;justify-content:space-between;padding:10px 12px;background:#fafbfd;border-bottom:1px solid #edf0f4;color:#758297;font-size:9px;letter-spacing:.1em}.directory-column-head span{background:#eaf0fa;color:#4264a2;border-radius:20px;padding:2px 7px}.directory-name{display:flex;align-items:center;gap:8px;min-width:0}.see-more{display:block;width:calc(100% - 24px);margin:10px 12px 13px;border:1px solid #dce5f1;background:#f7f9fd;color:#3569c8;border-radius:8px;padding:8px;font-size:10px;font-weight:800}.paired-directory{grid-column:1/-1;min-width:0}.directory-person.pair-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;background:#f8fbff;border-bottom:1px solid #e8edf5}.directory-person.pair-row .directory-side{cursor:pointer;border-radius:8px;padding:5px}.directory-person.pair-row .directory-side:hover{background:#edf3fb}.directory-person.pair-row .directory-side{display:flex;align-items:center;gap:8px;min-width:0}.directory-person.pair-row .directory-side strong{font-size:11px}.directory-person.pair-row .directory-side{padding:2px 0}.directory-person.pair-row .directory-side>div{min-width:0}.directory-person.pair-row .directory-side small{overflow-wrap:anywhere}.paired-indicator{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#16a36b;box-shadow:0 0 0 4px #16a36b20}.gender-mark{display:inline-block;color:#d32636;font-weight:900;font-size:.92em;margin-right:5px;letter-spacing:.02em}.directory-person{cursor:pointer;transition:background .15s}.directory-person:hover{background:#f5f8fd}.directory-person{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center;padding:10px 12px;border-bottom:1px solid #f0f2f6}.directory-person:last-child{border-bottom:0}.person-number{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:7px;background:#edf2fc;color:#4264a2;font-size:9px;font-weight:800;margin-right:5px;vertical-align:middle}.directory-person strong{display:block;font-size:10px;overflow-wrap:anywhere}.directory-person small{display:block;color:#8995a5;font-size:9px;margin-top:2px}.phone-link{color:#2674b9;text-decoration:none;border-bottom:1px dashed #9bb9d6;cursor:pointer}.phone-link:hover{color:#159765;border-bottom-color:#159765}.member .phone-link{font-size:9px;color:#3977ad}.directory-person .btn{padding:5px 7px;font-size:9px}.directory-empty{padding:18px 10px;text-align:center;color:#98a3b3;font-size:10px}
+@media(max-width:650px){.directory-rows{grid-template-columns:1fr}.directory-column+.directory-column{border-left:0;border-top:1px solid #edf0f4}}
+.modal-backdrop{position:fixed;inset:0;background:#0d1728a6;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-backdrop.show{display:flex}.modal{background:white;border-radius:15px;width:min(440px,100%);padding:21px;box-shadow:0 25px 80px #0004}.modal h3{margin:0 0 4px;font-size:17px}.modal p{font-size:11px;color:var(--muted);margin:0 0 17px}.field{margin:11px 0}.field label{display:block;font-size:10px;font-weight:800;color:#5e6a7b;margin-bottom:5px}.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;outline:none;font-size:12px;background:white}.field input.picker-search{margin:0 0 6px;background:#fbfcfe;font-size:11px;padding:9px 11px}.field input.picker-search::placeholder{color:#9aa5b4}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;bottom:22px;right:22px;background:#15243a;color:white;padding:11px 15px;border-radius:10px;font-size:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:30}.toast.show{opacity:1;transform:translateY(0)}.mobile-menu{display:none}
+@media(max-width:950px){.sidebar{width:205px}.main{margin-left:205px;padding:24px}.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.sidebar{width:100%;height:auto;position:relative;padding:12px 14px}.brand{padding:0 3px 10px}.brand-mark{height:35px;width:35px}.nav{display:flex;overflow-x:auto;gap:4px}.nav-label,.side-note{display:none}.nav button{width:auto;white-space:nowrap;padding:8px 10px;font-size:10px}.nav .ico{display:none}.main{margin:0;padding:18px 13px 35px}.topbar{margin-bottom:17px}.topbar h1{font-size:21px}.top-actions .btn{font-size:10px;padding:8px}.welcome{padding:17px}.welcome .tag{display:none}.stats{gap:9px}.stat{padding:12px}.stat-num{font-size:23px}.panel-head{padding:14px}.toolbar{padding:0 14px 12px}.panel-head h3{font-size:12px}.tabs button{padding:6px 7px}.pair-members{grid-template-columns:1fr 18px 1fr}}
+
+/* Theme support: all dashboard surfaces follow the selected mode. */
+html[data-theme="dark"]{color-scheme:dark;--navy:#090f1c;--navy2:#111c2e;--ink:#e6edf7;--muted:#9aa9bd;--line:#2b394d;--bg:#0d1523;--white:#172235;--green-bg:#12382d;--blue-bg:#1b2e4c;--amber-bg:#3b2c16;--red-bg:#3c2027;--shadow:0 12px 32px rgba(0,0,0,.24)}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .stat,html[data-theme="dark"] .panel,html[data-theme="dark"] .modal,html[data-theme="dark"] .btn:not(.primary):not(.dark):not(.green),html[data-theme="dark"] .field input,html[data-theme="dark"] .field select{background:#172235;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .tabs,html[data-theme="dark"] .member,html[data-theme="dark"] .pair-card{background:#111d2e;border-color:var(--line)}
+html[data-theme="dark"] .tabs button{color:#a8b5c8}html[data-theme="dark"] .tabs button.active{background:#26364e;color:#fff}
+html[data-theme="dark"] .search input,html[data-theme="dark"] .field input.picker-search{background:#101b2b;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] th,html[data-theme="dark"] .directory-title,html[data-theme="dark"] .directory-column-head{background:#1b293d;color:#aab8cb;border-color:var(--line)}
+html[data-theme="dark"] td,html[data-theme="dark"] .directory-person,html[data-theme="dark"] .directory-person.pair-row{border-color:#29384d}
+html[data-theme="dark"] .directory-person.pair-row{background:#17263a}
+html[data-theme="dark"] .see-more{background:#1a2a42;color:#a9c5ff;border-color:#344a69}
+html[data-theme="dark"] .directory-title span,html[data-theme="dark"] .directory-column-head span{background:#263b59;color:#c3d7ff}
+html[data-theme="dark"] .person-avatar,html[data-theme="dark"] .person-number{background:#263b59;color:#d2e1ff}
+html[data-theme="dark"] .status{background:#263244;color:#c1ccda}html[data-theme="dark"] .status.paired{background:#12382d;color:#6ee0ad}html[data-theme="dark"] .status.available{background:#3b2c16;color:#f1c477}
+html[data-theme="dark"] .btn.danger{background:#351f27;border-color:#63313d;color:#ff9aa5}
+html[data-theme="dark"] .field label,html[data-theme="dark"] .person small,html[data-theme="dark"] .directory-person small,html[data-theme="dark"] .member small,html[data-theme="dark"] .member span{color:#9aa9bd}
+html[data-theme="dark"] .modal-backdrop{background:#030812c9}
+html[data-theme="dark"] select option{background:#172235;color:#e6edf7}
+.theme-toggle{white-space:nowrap}
+@media(max-width:650px){.top-actions{gap:5px}.theme-toggle{font-size:10px;padding:8px 9px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">B</div><div><strong>BUDDY SYSTEM</strong><small>100 LEVEL • ADMIN</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="overview"><span class="ico">▦</span> Overview</button>
+    <button data-page="mentors"><span class="ico">♙</span> Mentors</button>
+    <button data-page="mentees"><span class="ico">♧</span> Mentees</button>
+    <button data-page="pairings"><span class="ico">⇄</span> Pairings</button>
+  </nav>
+  <div class="side-note"><strong>Programme workspace</strong>Keep your mentor and mentee records organised in one place.</div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div><div class="eyebrow">MENTORSHIP MANAGEMENT</div><h1 id="pageTitle">Overview</h1></div>
+    <div class="top-actions"><button class="btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">🌙 Dark mode</button><button class="btn" id="exportBtn">↧ Export backup</button><div class="avatar">AD</div></div>
+  </header>
+  <section class="page active" id="overview">
+    <div class="welcome"><div><h2>Welcome to your Buddy System HQ.</h2><p>One organised space to coordinate the 100-level mentorship programme.</p></div><div class="tag">✦ &nbsp; ADMINISTRATOR VIEW</div></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-top">TOTAL MENTORS <span class="stat-icon">♙</span></div><div class="stat-num" id="mentorCount">0</div><div class="stat-sub">Registered mentors</div></div>
+      <div class="stat"><div class="stat-top">TOTAL MENTEES <span class="stat-icon">♧</span></div><div class="stat-num" id="menteeCount">0</div><div class="stat-sub">Registered 100-level students</div></div>
+      <div class="stat"><div class="stat-top">ACTIVE PAIRINGS <span class="stat-icon">⇄</span></div><div class="stat-num" id="pairCount">0</div><div class="stat-sub">Mentorship connections</div></div>
+      <div class="stat"><div class="stat-top">UNPAIRED MENTEES <span class="stat-icon">◷</span></div><div class="stat-num" id="unpairedCount">0</div><div class="stat-sub">Still awaiting a mentor</div></div>
+    </div>
+    <div class="content-grid">
+      <section class="panel">
+        <div class="panel-head"><div><h3>Independent people lists</h3><p>Mentors and mentees are listed separately. Their row positions do not imply a pairing.</p></div></div>
+        <div class="toolbar"><div class="search"><span>⌕</span><input id="directorySearch" placeholder="Search names or phone numbers..."></div><button class="btn primary" id="addPersonBtn">＋ Add person</button></div>
+        <div class="directory-title"><strong>PEOPLE & PAIRINGS</strong><span id="directoryTotalCount">0</span></div>
+        <div id="directoryRows" class="directory-rows"></div>
+        <div class="directory-note">The two lists are independent. Pair any mentor with any mentee; only confirmed pairings appear together in the Pairing Manager.</div>
+      </section>
+      <section>
+        <div class="panel">
+          <div class="panel-head"><div><h3>Active pairings</h3><p>Mentors connected to their mentees.</p></div><button class="btn small" data-go="pairings">View all</button></div>
+          <div class="pair-list" id="overviewPairs"></div>
+        </div>
+        <div class="panel quick-panel"><h3>Quick actions</h3><p>Keep the programme moving.</p><div class="quick-actions"><button class="btn primary" id="quickAddMentor">＋ Add mentor</button><button class="btn" id="quickAddMentee">＋ Add mentee</button><button class="btn" data-go="pairings">⇄ Manage pairings</button></div></div>
+      </section>
+    </div>
+  </section>
+  <section class="page" id="mentors"><div class="panel full-panel"><div class="panel-head"><div><h3>Mentor directory</h3><p>Manage mentors and their contact details.</p></div><button class="btn primary" id="addMentorBtn">＋ Add mentor</button></div><div class="toolbar"><div class="search"><span>⌕</span><input class="pageSearch" data-kind="mentor" placeholder="Search mentors..."></div></div><div class="table-wrap"><table><thead><tr><th>MENTOR</th><th>PHONE NUMBER</th><th>MENTEE SLOTS</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="mentorBody"></tbody></table></div></div></section>
+  <section class="page" id="mentees"><div class="panel full-panel"><div class="panel-head"><div><h3>Mentee directory</h3><p>Manage 100-level students and their contact details. <strong id="menteeDirectoryTotal">96 mentees</strong>.</p></div><button class="btn primary" id="addMenteeBtn">＋ Add mentee</button></div><div class="toolbar"><div class="search"><span>⌕</span><input class="pageSearch" data-kind="mentee" placeholder="Search mentees..."></div></div><div class="table-wrap"><table><thead><tr><th>#</th><th>MENTEE</th><th>PHONE NUMBER</th><th>MENTOR</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="menteeBody"></tbody></table></div></div></section>
+  <section class="page" id="pairings"><div class="panel full-panel"><div class="panel-head"><div><h3>Pairing manager</h3><p>Connect one mentor to one mentee, with an optional second mentee slot.</p></div><button class="btn primary" id="createPairBtn">＋ Create pairing</button></div><div class="toolbar"><div class="search"><span>⌕</span><input id="pairSearch" placeholder="Search a mentor or mentee..."></div></div><div class="pair-list" id="allPairs"></div></div></section>
+</main>
+</div>
+<div class="modal-backdrop" id="personModal"><div class="modal"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 id="personModalTitle">Add participant</h3><button type="button" class="btn danger" id="deletePersonBtn" style="display:none" onclick="askDeletePerson()">Delete</button></div><p>Add a mentor or mentee to your programme directory.</p><form id="personForm"><input type="hidden" id="personId"><div class="field"><label>FULL NAME</label><input id="personName" required placeholder="e.g. Alex Johnson"></div><div class="field"><label>PHONE NUMBER</label><input id="personPhone" required placeholder="e.g. 080..."></div><div class="field"><label>ROLE</label><select id="personRole"><option value="mentor">Mentor</option><option value="mentee">Mentee</option></select></div><div class="field"><label>GENDER (OPTIONAL)</label><select id="personGender"><option value="">Prefer not to specify</option><option>Female</option><option>Male</option></select></div><div class="modal-actions"><button type="button" class="btn" data-close="personModal" style="margin-right:auto">Cancel</button><button class="btn primary" type="submit">Save person</button></div></form></div></div>
+<div class="modal-backdrop" id="deletePersonModal"><div class="modal"><h3>Delete this participant?</h3><p id="deletePersonMessage">This will permanently remove this participant and their details from this browser, and remove any active pairing involving them. This cannot be undone.</p><div class="modal-actions"><button type="button" class="btn" data-close="deletePersonModal">Cancel</button><button type="button" class="btn danger" id="confirmDeletePerson">Yes, delete person</button></div></div></div>
+<div class="modal-backdrop" id="pairModal"><div class="modal"><h3>Create a pairing</h3><p>Choose one mentor and one mentee. You can add a second mentee later.</p><form id="pairForm"><div class="field"><label>SELECT MENTOR</label><input class="picker-search" id="pairMentorSearch" type="search" placeholder="Search mentor by name or phone number..."><select id="pairMentor" required></select></div><div class="field"><label>SELECT MENTEE</label><input class="picker-search" id="pairMenteeSearch" type="search" placeholder="Search mentee by name or phone number..."><select id="pairMentee" required></select></div><div class="modal-actions"><button type="button" class="btn" data-close="pairModal">Cancel</button><button class="btn green" type="submit">Pair them</button></div></form></div></div>
+<div class="modal-backdrop" id="editPairModal"><div class="modal"><h3>Edit pairing</h3><p>Change the mentor or either mentee in this pairing.</p><form id="editPairForm"><input type="hidden" id="editPairId"><div class="field"><label>MENTOR</label><input class="picker-search" id="editPairMentorSearch" type="search" placeholder="Search mentor..."><select id="editPairMentor" required></select></div><div class="field"><label>MENTEE 1</label><input class="picker-search" id="editPairMentee1Search" type="search" placeholder="Search mentee..."><select id="editPairMentee1" required></select></div><div class="field"><label>MENTEE 2 (OPTIONAL)</label><input class="picker-search" id="editPairMentee2Search" type="search" placeholder="Search mentee..."><select id="editPairMentee2"></select></div><div class="modal-actions"><button type="button" class="btn" data-close="editPairModal">Cancel</button><button class="btn primary" type="submit">Save changes</button></div></form></div></div>
+<div class="modal-backdrop" id="confirmModal"><div class="modal"><h3>Disband this pairing?</h3><p>The mentee will become available for a new mentor. The mentor's other pairing, if any, will remain active.</p><div class="modal-actions"><button class="btn" data-close="confirmModal">Keep pairing</button><button class="btn danger" id="confirmDisband">Disband pairing</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const demoPeople=[
+{id:'mentee001',name:"Abdulazeez Rofiat Oyinkansola",phone:'',role:'mentee',gender:''},
+{id:'mentee002',name:"Abiodun Daniel Olamide",phone:'',role:'mentee',gender:''},
+{id:'mentee003',name:"Abioye Tomiwa Samuel",phone:'',role:'mentee',gender:''},
+{id:'mentee004',name:"Adebayo Oluwadarasimi Precious",phone:'',role:'mentee',gender:''},
+{id:'mentee005',name:"Adedapo Maxwell David",phone:'',role:'mentee',gender:''},
+{id:'mentee006',name:"Adegbite Anita Damilola",phone:'',role:'mentee',gender:''},
+{id:'mentee007',name:"Adeleke Oluwadamilola Adenike",phone:'',role:'mentee',gender:''},
+{id:'mentee008',name:"Ademilua Olayemi Valour",phone:'',role:'mentee',gender:''},
+{id:'mentee009',name:"Adepoju Muflihu Adedolapo",phone:'',role:'mentee',gender:''},
+{id:'mentee010',name:"Adewale Oluwadarasimi Frances",phone:'',role:'mentee',gender:''},
+{id:'mentee011',name:"Adewumi Toyosi Ayobami",phone:'',role:'mentee',gender:''},
+{id:'mentee012',name:"Adeyeye Ayodeji Ezekiel",phone:'',role:'mentee',gender:''},
+{id:'mentee013',name:"Adu Busayo Victor",phone:'',role:'mentee',gender:''},
+{id:'mentee014',name:"Adunbi Mercy Ifeoluwa",phone:'',role:'mentee',gender:''},
+{id:'mentee015',name:"Afolayan Janet Olamide",phone:'',role:'mentee',gender:''},
+{id:'mentee016',name:"Agbaje Oluwaseyi Priscilla",phone:'',role:'mentee',gender:''},
+{id:'mentee017',name:"Agbesanwa Eniayanfeoluwa David",phone:'',role:'mentee',gender:''},
+{id:'mentee018',name:"Agesin Oreoluwa Priscilla",phone:'',role:'mentee',gender:''},
+{id:'mentee019',name:"Ajayi Catherine Oluwanifemi",phone:'',role:'mentee',gender:''},
+{id:'mentee020',name:"Ajayi Charles Ayotomiwa",phone:'',role:'mentee',gender:''},
+{id:'mentee021',name:"Ajayi Oluwatobi Heritage",phone:'',role:'mentee',gender:''},
+{id:'mentee022',name:"Ajayi Praise",phone:'',role:'mentee',gender:''},
+{id:'mentee023',name:"Ajayi Temilola Kehinde",phone:'',role:'mentee',gender:''},
+{id:'mentee024',name:"Ajilu Ebunoluwa Glory",phone:'',role:'mentee',gender:''},
+{id:'mentee025',name:"Ajisafe Adedamola Stephen",phone:'',role:'mentee',gender:''},
+{id:'mentee026',name:"Ajisafe Morenikeji Marvelous",phone:'',role:'mentee',gender:''},
+{id:'mentee027',name:"Ajisola Praise Toluwaloju",phone:'',role:'mentee',gender:''},
+{id:'mentee028',name:"Akinniyi Iyanuoluwa Mercy",phone:'',role:'mentee',gender:''},
+{id:'mentee029',name:"Akinwumi Felix Ayobami",phone:'',role:'mentee',gender:''},
+{id:'mentee030',name:"Akode Oluwafisayo Adebola",phone:'',role:'mentee',gender:''},
+{id:'mentee031',name:"Akomolafe Victor Ayodele",phone:'',role:'mentee',gender:''},
+{id:'mentee032',name:"Akomolede Christlike Ewaoluwa",phone:'',role:'mentee',gender:''},
+{id:'mentee033',name:"Aluko Victoria Omotinuolayode",phone:'',role:'mentee',gender:''},
+{id:'mentee034',name:"Asana Oyindamola Sarah",phone:'',role:'mentee',gender:''},
+{id:'mentee035',name:"Babalola Richfield Kolawole",phone:'',role:'mentee',gender:''},
+{id:'mentee036',name:"Ben-Omotuase Jesutofunmi Ogooluwa",phone:'',role:'mentee',gender:''},
+{id:'mentee037',name:"Dada Oluwaferanmi Mercy",phone:'',role:'mentee',gender:''},
+{id:'mentee038',name:"Dairo Rebecca Toluwalope",phone:'',role:'mentee',gender:''},
+{id:'mentee039',name:"Daramola Sheriff Ayanfe",phone:'',role:'mentee',gender:''},
+{id:'mentee040',name:"Deji-Ajayi Olamide Samuel",phone:'',role:'mentee',gender:''},
+{id:'mentee041',name:"Fatimiro Toluwani Deborah",phone:'',role:'mentee',gender:''},
+{id:'mentee042',name:"Faweya Dorothy Ayomiotan",phone:'',role:'mentee',gender:''},
+{id:'mentee043',name:"Femi-Ojo Treasure Bolatito",phone:'',role:'mentee',gender:''},
+{id:'mentee044',name:"Filusi Oluwatise Elizabeth",phone:'',role:'mentee',gender:''},
+{id:'mentee045',name:"Gbadebo Royal Diadem Adenike",phone:'',role:'mentee',gender:''},
+{id:'mentee046',name:"Ibimilua Goodness Oluwakamiye",phone:'',role:'mentee',gender:''},
+{id:'mentee047',name:"Ige Ayokunlemi Monjolaouwa",phone:'',role:'mentee',gender:''},
+{id:'mentee048',name:"Ilesanmi Oluwasemiloore Heritage",phone:'',role:'mentee',gender:''},
+{id:'mentee049',name:"Ipinlaye Ololade Daniella",phone:'',role:'mentee',gender:''},
+{id:'mentee050',name:"Jide-Abe Olamilekan Olamide",phone:'',role:'mentee',gender:''},
+{id:'mentee051',name:"Kamorudeen Balqees",phone:'',role:'mentee',gender:''},
+{id:'mentee052',name:"Kolawole Emmanuel Oluwaseyi",phone:'',role:'mentee',gender:''},
+{id:'mentee053',name:"Kolawole Iyioluwa Semilore",phone:'',role:'mentee',gender:''},
+{id:'mentee054',name:"Mojeed Mofiyinfoluwa Moses",phone:'',role:'mentee',gender:''},
+{id:'mentee055',name:"Nkemedi Benedict Jimmy",phone:'',role:'mentee',gender:''},
+{id:'mentee056',name:"Nwankwo Mmesomachukwu Precious",phone:'',role:'mentee',gender:''},
+{id:'mentee057',name:"Odewale Emmanuel Oluwafemi",phone:'',role:'mentee',gender:''},
+{id:'mentee058',name:"Ogundugba Oluseyi",phone:'',role:'mentee',gender:''},
+{id:'mentee059',name:"Ogunjesa Deborah Moropeda",phone:'',role:'mentee',gender:''},
+{id:'mentee060',name:"Ogunkolade Moyinoluwa Janet",phone:'',role:'mentee',gender:''},
+{id:'mentee061',name:"Ogunlade Ebenezer Oluwakayode",phone:'',role:'mentee',gender:''},
+{id:'mentee062',name:"Oguntuase Esther Ozioma",phone:'',role:'mentee',gender:''},
+{id:'mentee063',name:"Ogunyebi Favour Oluwaseyi",phone:'',role:'mentee',gender:''},
+{id:'mentee064',name:"Ojelabi-Pedro Shekinah Sharon",phone:'',role:'mentee',gender:''},
+{id:'mentee065',name:"Ojo Hannah Temitope",phone:'',role:'mentee',gender:''},
+{id:'mentee066',name:"Ojo Temiloluwa Rebecca",phone:'',role:'mentee',gender:''},
+{id:'mentee067',name:"Olajide Taiwo David",phone:'',role:'mentee',gender:''},
+{id:'mentee068',name:"Olajuyigbe Folasade Faith",phone:'',role:'mentee',gender:''},
+{id:'mentee069',name:"Olaniyan Inioluwa Simeon",phone:'',role:'mentee',gender:''},
+{id:'mentee070',name:"Olanrewaju Victor Oluwadarasimi",phone:'',role:'mentee',gender:''},
+{id:'mentee071',name:"Olatunde Folahan Halleluyah",phone:'',role:'mentee',gender:''},
+{id:'mentee072',name:"Ologbonyo Covenant Adurapemi",phone:'',role:'mentee',gender:''},
+{id:'mentee073',name:"Ologunja Priscilla Funmilayo",phone:'',role:'mentee',gender:''},
+{id:'mentee074',name:"Ologunleko Iyanuoluwa Daniel",phone:'',role:'mentee',gender:''},
+{id:'mentee075',name:"Olowolafe Moronke",phone:'',role:'mentee',gender:''},
+{id:'mentee076',name:"Oluwafemi Suzan Toluwalase",phone:'',role:'mentee',gender:''},
+{id:'mentee077',name:"Oluwajuyigbe Eniola Fortune",phone:'',role:'mentee',gender:''},
+{id:'mentee078',name:"Oluwamoroti Fulfilment Oluwatanmole",phone:'',role:'mentee',gender:''},
+{id:'mentee079',name:"Oluwasanni Oluwaseun",phone:'',role:'mentee',gender:''},
+{id:'mentee080',name:"Oluwayose Diamond Oluwatayo",phone:'',role:'mentee',gender:''},
+{id:'mentee081',name:"Oluyemo Mary Joy",phone:'',role:'mentee',gender:''},
+{id:'mentee082',name:"Omodan Iyanuoluwa Ayomide",phone:'',role:'mentee',gender:''},
+{id:'mentee083',name:"Omoluwa Enoch Ibukunoluwa",phone:'',role:'mentee',gender:''},
+{id:'mentee084',name:"Omoniese Tirenioluwa Marvellous",phone:'',role:'mentee',gender:''},
+{id:'mentee085',name:"Omoniyi Moyinoluwa Excellent",phone:'',role:'mentee',gender:''},
+{id:'mentee086',name:"Omotoso Oyinkansola Perpetual",phone:'',role:'mentee',gender:''},
+{id:'mentee087',name:"Onikoro Goodluck Ayomide",phone:'',role:'mentee',gender:''},
+{id:'mentee088',name:"Onipede Faithful Oluwadunsin",phone:'',role:'mentee',gender:''},
+{id:'mentee089',name:"Oniya Praise Omotola",phone:'',role:'mentee',gender:''},
+{id:'mentee090',name:"Osunlusi Enoch Oluwagbotemi",phone:'',role:'mentee',gender:''},
+{id:'mentee091',name:"Owoeye Oluwatolulope Babafemi",phone:'',role:'mentee',gender:''},
+{id:'mentee092',name:"Owolabi Temitayo Olayinka",phone:'',role:'mentee',gender:''},
+{id:'mentee093',name:"Oyedotun Boluwatife Daniel",phone:'',role:'mentee',gender:''},
+{id:'mentee094',name:"Oyinleye Kehinde Success",phone:'',role:'mentee',gender:''},
+{id:'mentee095',name:"Samuel Omojasola Ayobami",phone:'',role:'mentee',gender:''},
+{id:'mentee096',name:"Talabi Ayomiotan Nifemi",phone:'',role:'mentee',gender:''}
+];
+const additionalMentors=[
+'Titiloye Precious Moyosoluwa','Abdulhakeem Abdulmuizz','Adebimpe Abdulsalam','Ajite itetomiwa','Aluko Michael','Oluwatoyin Favour','Adebo Praise Oluwademilade','Odogwu Jeffery Chinedu','Bayo-Elebute Praise','Ogundola Faith Ayomide','Ogunleye Precious Oluwaloni','Uwaonye Peace Chinasaokwu','Faleye Oluwatosin Samuel','Olumilua Justy Opemipo','Akintola Esther','Fidelis','Gloria','Crafty sherry','Aderibigbe Adenifemi Faith','Tarsmid','Temiloluwa','Peacefoundherpromise','Temi','Apexia','Favour my boy','Fasuyi Oluwafemi Favour','Olayemi Ifeoluwa peace'
+];
+const demoPairs=[];
+let people,pairs,activeTab='all',disbandId=null,deletePersonId=null;
+function load(){try{const p=JSON.parse(localStorage.getItem('buddy_people_v1'));const q=JSON.parse(localStorage.getItem('buddy_pairs_v1'));people=Array.isArray(p)?p:demoPeople.map(x=>({...x}));pairs=Array.isArray(q)?q:[];people=people.filter(x=>!/^Dr\. Sample Mentor$|^Mr\. Example Mentor$|^Dr\. Another Mentor$/.test(x.name));const old=people.filter(x=>x.role==='mentee');if(!old.length||old.every(x=>/^Sample Mentee/i.test(x.name))){people=people.filter(x=>x.role!=='mentee').concat(demoPeople.filter(x=>x.role==='mentee').map(x=>({...x})));pairs=pairs.map(x=>({...x,menteeIds:x.menteeIds.filter(id=>person(id))})).filter(x=>x.menteeIds.length);localStorage.setItem('buddy_people_v1',JSON.stringify(people));localStorage.setItem('buddy_pairs_v1',JSON.stringify(pairs));}if(!people.some(x=>x.role==='mentor'&&x.name.replace(/^\(200L\)\s*/i,'').trim().toLowerCase()==='ajayi samuel'))people.push({id:'mentor-ajayi-samuel',name:'Ajayi Samuel',phone:'',role:'mentor',gender:''});people.forEach(x=>{if(x.role==='mentor'&&x.name.replace(/^\(200L\)\s*/i,'').trim().toLowerCase()==='ajayi samuel')x.name='(200L) Ajayi Samuel';});
+additionalMentors.forEach((name,i)=>{const display='(200L) '+name;const exists=people.some(x=>x.role==='mentor'&&x.name.replace(/^\(200L\)\s*/i,'').trim().toLowerCase()===name.trim().toLowerCase());if(!exists)people.push({id:'mentor-200l-'+String(i+1).padStart(3,'0'),name:display,phone:'',role:'mentor',gender:''});});
+people.forEach(x=>{if(x.role==='mentor'&&additionalMentors.some(n=>n.toLowerCase()===x.name.trim().toLowerCase()))x.name='(200L) '+x.name.trim();});
+localStorage.setItem('buddy_people_v1',JSON.stringify(people));if(!p)localStorage.setItem('buddy_people_v1',JSON.stringify(people));if(!q)localStorage.setItem('buddy_pairs_v1',JSON.stringify(pairs));}catch(e){people=demoPeople.map(x=>({...x}));people.push({id:'mentor-ajayi-samuel',name:'(200L) Ajayi Samuel',phone:'',role:'mentor',gender:''});additionalMentors.forEach((name,i)=>people.push({id:'mentor-200l-'+String(i+1).padStart(3,'0'),name:'(200L) '+name,phone:'',role:'mentor',gender:''}));pairs=[];}}
+function save(){localStorage.setItem('buddy_people_v1',JSON.stringify(people));localStorage.setItem('buddy_pairs_v1',JSON.stringify(pairs));render()}
+function person(id){return people.find(x=>x.id===id)}
+function pairForMentee(id){return pairs.find(p=>p.menteeIds.includes(id))}
+function pairForMentor(id){return pairs.find(p=>p.mentorId===id)}
+function slots(id){const p=pairForMentor(id);return p?p.menteeIds.length:0}
+function initials(name){return name.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()}
+function esc(s){return String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]))}
+function genderMark(x){const g=String(x?.gender||'').toLowerCase();return g==='male'?'<span class="gender-mark">M</span>':g==='female'?'<span class="gender-mark">F</span>':''}
+function displayName(x){return genderMark(x)+esc(x?.name||'')}
+function searchMatch(value,query){const clean=v=>String(v??'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();const q=clean(query);if(!q)return true;const hay=clean(value);const words=hay.split(/\s+/).filter(Boolean);const parts=q.split(/\s+/).filter(Boolean);return parts.every(part=>words.some(word=>word.includes(part))||hay.includes(part));}
+function whatsapp(phone){let digits=String(phone||'').replace(/\D/g,'');if(digits.startsWith('0')&&digits.length===11)digits='234'+digits.slice(1);else if(digits.startsWith('2340')&&digits.length===14)digits='234'+digits.slice(4);return digits.length>=10?`<a class="phone-link" href="https://wa.me/${digits}" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp">${esc(phone)} ↗</a>`:esc(phone)}
+function statusHTML(paired){return paired?'<span class="status paired"><i class="dot"></i> PAIRED</span>':'<span class="status available"><i class="dot"></i> AVAILABLE</span>'}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('pageTitle').textContent=({overview:'Overview',mentors:'Mentors',mentees:'Mentees',pairings:'Pairing manager'})[id];}
+function pairCard(p){const m=person(p.mentorId);if(!m)return '';const mentees=p.menteeIds.map(person).filter(Boolean);return `<div class="pair-card"><div class="pair-top"><strong>${displayName(m)}</strong><span class="status paired"><i class="dot"></i> ACTIVE</span></div>${mentees.map(s=>`<div class="pair-members" style="margin:7px 0"><div class="member"><small>MENTOR</small><strong>${displayName(m)}</strong><span>${whatsapp(m.phone)}</span></div><div class="link-icon">↔</div><div class="member"><small>MENTEE</small><strong>${displayName(s)}</strong><span>${whatsapp(s.phone)}</span></div></div>`).join('')}<div class="pair-foot"><small>${mentees.length}/2 mentee slots filled</small><button class="btn small" onclick="editPairing('${p.id}')">Edit</button><button class="btn danger small" onclick="openDisband('${p.id}')">Disband</button></div></div>`}
+const directoryExpanded={mentor:false,mentee:false};
+function toggleDirectory(role){directoryExpanded[role]=!directoryExpanded[role];render()}
+function render(){
+const mentors=people.filter(x=>x.role==='mentor'),mentees=people.filter(x=>x.role==='mentee');
+document.getElementById('menteeDirectoryTotal').textContent=mentees.length+' mentees';document.getElementById('mentorCount').textContent=mentors.length;document.getElementById('menteeCount').textContent=mentees.length;document.getElementById('pairCount').textContent=pairs.reduce((n,p)=>n+p.menteeIds.length,0);document.getElementById('unpairedCount').textContent=mentees.filter(x=>!pairForMentee(x.id)).length;
+const q=(document.getElementById('directorySearch')?.value||'').toLowerCase();
+const mentorRows=mentors.filter(x=>searchMatch(x.name+' '+x.phone,q));
+const menteeRows=mentees.filter(x=>searchMatch(x.name+' '+x.phone,q));
+document.getElementById('directoryTotalCount').textContent=mentors.length+mentees.length;
+const filteredMentors=mentors.filter(x=>searchMatch(x.name+' '+x.phone,q));
+const filteredMentees=mentees.filter(x=>searchMatch(x.name+' '+x.phone,q));
+const pairedMentorIds=new Set(pairs.map(p=>p.mentorId));
+const pairedMenteeIds=new Set(pairs.flatMap(p=>p.menteeIds));
+const visibleLimit=8;
+function directoryEntry(x,roleIndex){
+ const no=x.role==='mentee'?mentees.findIndex(v=>v.id===x.id)+1:0;
+ const paired=x.role==='mentor'?pairedMentorIds.has(x.id):pairedMenteeIds.has(x.id);
+ return `<div class="directory-person" role="button" tabindex="0" onclick="editPerson('${x.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();editPerson('${x.id}')}"><div class="directory-name">${paired?'<i class="paired-indicator"></i>':''}<div><strong>${x.role==='mentee'?`<span class="person-number">#${no}</span>`:''}${displayName(x)}</strong><small>${x.role.toUpperCase()} · ${whatsapp(x.phone)}</small></div></div></div>`;
+}
+function directoryColumn(title,items,role){
+ const shown=directoryExpanded[role]?items:items.slice(0,visibleLimit);
+ return `<section class="directory-column"><div class="directory-column-head"><strong>${title}</strong><span>${items.length}</span></div><div>${shown.map(x=>directoryEntry(x,role)).join('')||'<div class="directory-empty">No '+role+'s added yet.</div>'}</div>${items.length>visibleLimit?`<button class="see-more" onclick="toggleDirectory('${role}')">${directoryExpanded[role]?`See less · Showing ${shown.length} of ${items.length}`:`See more · ${Math.max(0,items.length-shown.length)} remaining`}</button>`:''}</section>`;
+}
+// Paired participants are removed from the independent columns and rendered
+// together in a full-width row, regardless of their original list positions.
+const pairedRows=pairs.flatMap(p=>{
+ const mentor=person(p.mentorId);if(!mentor)return [];
+ return p.menteeIds.map(mid=>{const mentee=person(mid);if(!mentee)return '';const no=mentees.findIndex(v=>v.id===mentee.id)+1;
+ return `<div class="directory-person pair-row"><div class="directory-side" role="button" tabindex="0" onclick="editPerson('${mentor.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();editPerson('${mentor.id}')}"><i class="paired-indicator"></i><div><strong>${displayName(mentor)}</strong><small>MENTOR · ${whatsapp(mentor.phone)}</small></div></div><div class="directory-side" role="button" tabindex="0" onclick="editPerson('${mentee.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();editPerson('${mentee.id}')}"><i class="paired-indicator"></i><div><strong><span class="person-number">#${no}</span>${displayName(mentee)}</strong><small>MENTEE · ${whatsapp(mentee.phone)}</small></div></div></div>`;
+ });
+}).filter(Boolean).join('');
+const unpairedMentors=filteredMentors.filter(x=>!pairedMentorIds.has(x.id));
+const unpairedMentees=filteredMentees.filter(x=>!pairedMenteeIds.has(x.id));
+document.getElementById('directoryRows').innerHTML=(pairedRows?`<section class="paired-directory"><div class="directory-column-head"><strong>ACTIVE PAIRINGS · MENTOR & MENTEE ON THE SAME ROW</strong><span>${pairs.reduce((n,p)=>n+p.menteeIds.length,0)}</span></div>${pairedRows}</section>`:'')+directoryColumn('MENTORS',unpairedMentors,'mentor')+directoryColumn('MENTEES',unpairedMentees,'mentee');
+document.getElementById('mentorBody').innerHTML=mentors.length?mentors.map(x=>`<tr><td><div class="person"><div class="person-avatar">${initials(x.name)}</div><strong>${displayName(x)}</strong></div></td><td>${whatsapp(x.phone)}</td><td>${slots(x.id)} / 2</td><td>${statusHTML(slots(x.id)>0)}</td><td><button class="btn small" onclick="editPerson('${x.id}')">Edit</button></td></tr>`).join(''):'<tr><td colspan="5"><div class="empty">No mentors added yet.</div></td></tr>';
+document.getElementById('menteeBody').innerHTML=mentees.length?mentees.map((x,index)=>{const p=pairForMentee(x.id),m=p&&person(p.mentorId);return `<tr><td><strong>${index+1}</strong></td><td><div class="person"><div class="person-avatar">${initials(x.name)}</div><strong>${displayName(x)}</strong></div></td><td>${whatsapp(x.phone)}</td><td>${m?displayName(m):'—'}</td><td>${statusHTML(!!p)}</td><td><button class="btn small" onclick="editPerson('${x.id}')">Edit</button></td></tr>`}).join(''):'<tr><td colspan="5"><div class="empty">No mentees added yet.</div></td></tr>';
+document.getElementById('overviewPairs').innerHTML=pairs.length?pairs.slice(0,3).map(pairCard).join(''):'<div class="empty">No active pairings yet. Create your first pairing.</div>';
+document.getElementById('allPairs').innerHTML=pairs.length?pairs.filter(p=>{const q=document.getElementById('pairSearch')?.value||'';return [person(p.mentorId),...p.menteeIds.map(person)].filter(Boolean).some(x=>searchMatch(x.name+' '+x.phone,q))}).map(pairCard).join('')||'<div class="empty">No matching pairings.</div>':'<div class="empty">No active pairings yet. Use “Create pairing” to connect a mentor and mentee.</div>';
+}
+function openPerson(role='mentor',id=''){const x=id?person(id):null;document.getElementById('personForm').reset();document.getElementById('personId').value=id;document.getElementById('personName').value=x?.name||'';document.getElementById('personPhone').value=x?.phone||'';document.getElementById('personRole').value=x?.role||role;document.getElementById('personGender').value=x?.gender||'';document.getElementById('personModalTitle').textContent=x?'Edit participant':'Add '+role;const del=document.getElementById('deletePersonBtn');del.style.display=x?'inline-flex':'none';document.getElementById('personModal').classList.add('show')}
+function editPerson(id){const x=person(id);if(x)openPerson(x.role,id)}
+function askDeletePerson(){const id=document.getElementById('personId').value;const x=person(id);if(!x)return;deletePersonId=id;const paired= x.role==='mentor'?pairs.some(p=>p.mentorId===id):pairs.some(p=>p.menteeIds.includes(id));document.getElementById('deletePersonMessage').textContent=`Delete ${x.name}? This permanently removes their details${paired?' and any active pairing involving them':''} from this browser. This cannot be undone.`;document.getElementById('personModal').classList.remove('show');document.getElementById('deletePersonModal').classList.add('show')}
+function deletePerson(){if(!deletePersonId)return;const id=deletePersonId;const x=person(id);people=people.filter(p=>p.id!==id);pairs=pairs.map(p=>p.mentorId===id?null:{...p,menteeIds:p.menteeIds.filter(mid=>mid!==id)}).filter(p=>p&&p.menteeIds.length);deletePersonId=null;document.getElementById('deletePersonModal').classList.remove('show');save();toast((x?.name||'Participant')+' deleted.');}
+function openPair(){const ms=people.filter(x=>x.role==='mentor'&&slots(x.id)<2),ss=people.filter(x=>x.role==='mentee'&&!pairForMentee(x.id));const mentorSelect=document.getElementById('pairMentor'),menteeSelect=document.getElementById('pairMentee');mentorSelect.innerHTML=ms.map(x=>`<option value="${x.id}">${x.gender==='Male'?'(M) ':x.gender==='Female'?'(F) ':''}${esc(x.name)} (${slots(x.id)}/2 slots) · ${esc(x.phone)}</option>`).join('');menteeSelect.innerHTML=ss.map(x=>`<option value="${x.id}">${x.gender==='Male'?'(M) ':x.gender==='Female'?'(F) ':''}${esc(x.name)} — ${esc(x.phone)}</option>`).join('');[mentorSelect,menteeSelect].forEach(el=>el.dataset.fullOptions=el.innerHTML);['pairMentorSearch','pairMenteeSearch'].forEach(id=>document.getElementById(id).value='');if(!ms.length||!ss.length){toast(!ms.length?'No mentor has an available slot.':'All mentees are currently paired.');return}document.getElementById('pairModal').classList.add('show')}
+function filterPicker(inputId,selectId){const input=document.getElementById(inputId),select=document.getElementById(selectId);if(!input||!select)return;const q=input.value.trim().toLowerCase(),current=select.value;const source=select.dataset.fullOptions||select.innerHTML;const temp=document.createElement('select');temp.innerHTML=source;const opts=[...temp.options].filter(o=>searchMatch(o.textContent,q));select.innerHTML=opts.map(o=>`<option value="${o.value}">${o.textContent}</option>`).join('');if(opts.some(o=>o.value===current))select.value=current;else if(opts.length)select.selectedIndex=0;}
+function editPairing(id){const p=pairs.find(x=>x.id===id);if(!p)return;document.getElementById('editPairId').value=id;
+const mentorOptions=people.filter(x=>x.role==='mentor').map(x=>`<option value="${x.id}">${x.gender==='Male'?'(M) ':x.gender==='Female'?'(F) ':''}${esc(x.name)}</option>`).join('');
+const menteeOptions=people.filter(x=>x.role==='mentee').map(x=>`<option value="${x.id}">${x.gender==='Male'?'(M) ':x.gender==='Female'?'(F) ':''}${esc(x.name)}</option>`).join('');
+document.getElementById('editPairMentor').innerHTML=mentorOptions;document.getElementById('editPairMentor').dataset.fullOptions=mentorOptions;document.getElementById('editPairMentor').value=p.mentorId;
+document.getElementById('editPairMentee1').innerHTML=menteeOptions;document.getElementById('editPairMentee1').dataset.fullOptions=menteeOptions;document.getElementById('editPairMentee2').innerHTML='<option value="">No second mentee</option>'+menteeOptions;document.getElementById('editPairMentee2').dataset.fullOptions=document.getElementById('editPairMentee2').innerHTML;['editPairMentorSearch','editPairMentee1Search','editPairMentee2Search'].forEach(k=>document.getElementById(k).value='');
+document.getElementById('editPairMentee1').value=p.menteeIds[0]||'';document.getElementById('editPairMentee2').value=p.menteeIds[1]||'';
+document.getElementById('editPairModal').classList.add('show')}
+function openDisband(id){disbandId=id;document.getElementById('confirmModal').classList.add('show')}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.close).classList.remove('show')));
+document.querySelectorAll('.modal-backdrop').forEach(backdrop=>backdrop.addEventListener('click',e=>{if(e.target===backdrop)backdrop.classList.remove('show')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-backdrop.show').forEach(backdrop=>backdrop.classList.remove('show'))});
+
+document.getElementById('directorySearch').addEventListener('input',render);document.getElementById('pairSearch').addEventListener('input',render);
+[['pairMentorSearch','pairMentor'],['pairMenteeSearch','pairMentee'],['editPairMentorSearch','editPairMentor'],['editPairMentee1Search','editPairMentee1'],['editPairMentee2Search','editPairMentee2']].forEach(([a,b])=>document.getElementById(a).addEventListener('input',()=>filterPicker(a,b)));
+document.querySelectorAll('.pageSearch').forEach(inp=>inp.addEventListener('input',()=>{const kind=inp.dataset.kind,body=document.getElementById(kind==='mentor'?'mentorBody':'menteeBody'),q=inp.value;const rows=kind==='mentor'?people.filter(x=>x.role==='mentor'):people.filter(x=>x.role==='mentee');body.innerHTML=rows.filter(x=>searchMatch(x.name+' '+x.phone,q)).map(x=>kind==='mentor'?`<tr><td><div class="person"><div class="person-avatar">${initials(x.name)}</div><strong>${displayName(x)}</strong></div></td><td>${whatsapp(x.phone)}</td><td>${slots(x.id)} / 2</td><td>${statusHTML(slots(x.id)>0)}</td><td><button class="btn small" onclick="editPerson('${x.id}')">Edit</button></td></tr>`:`<tr><td><div class="person"><div class="person-avatar">${initials(x.name)}</div><strong>${displayName(x)}</strong></div></td><td>${whatsapp(x.phone)}</td><td>${pairForMentee(x.id)?displayName(person(pairForMentee(x.id).mentorId)):'—'}</td><td>${statusHTML(!!pairForMentee(x.id))}</td><td><button class="btn small" onclick="editPerson('${x.id}')">Edit</button></td></tr>`).join('')||`<tr><td colspan="5"><div class="empty">No matching ${kind}s.</div></td></tr>`}));
+document.getElementById('addPersonBtn').onclick=()=>openPerson('mentor');document.getElementById('addMentorBtn').onclick=()=>openPerson('mentor');document.getElementById('addMenteeBtn').onclick=()=>openPerson('mentee');document.getElementById('quickAddMentor').onclick=()=>openPerson('mentor');document.getElementById('quickAddMentee').onclick=()=>openPerson('mentee');document.getElementById('createPairBtn').onclick=openPair;
+document.getElementById('personForm').addEventListener('submit',e=>{e.preventDefault();const id=document.getElementById('personId').value;const data={id:id||'u'+Date.now(),name:document.getElementById('personName').value.trim(),phone:document.getElementById('personPhone').value.trim(),role:document.getElementById('personRole').value,gender:document.getElementById('personGender').value};if(id){const i=people.findIndex(x=>x.id===id);people[i]=data}else people.push(data);document.getElementById('personModal').classList.remove('show');save();toast(id?'Participant updated.':'Participant added.')});
+document.getElementById('pairForm').addEventListener('submit',e=>{e.preventDefault();const mentorId=document.getElementById('pairMentor').value,menteeId=document.getElementById('pairMentee').value;let p=pairForMentor(mentorId);if(pairForMentee(menteeId)||slots(mentorId)>=2){toast('That pairing is no longer available.');return}if(p)p.menteeIds.push(menteeId);else pairs.push({id:'p'+Date.now(),mentorId,menteeIds:[menteeId],createdAt:Date.now()});document.getElementById('pairModal').classList.remove('show');save();toast('Mentor and mentee paired successfully.')});
+document.getElementById('editPairForm').addEventListener('submit',e=>{e.preventDefault();const id=document.getElementById('editPairId').value,p=pairs.find(x=>x.id===id);if(!p)return;const mentorId=document.getElementById('editPairMentor').value,ids=[document.getElementById('editPairMentee1').value,document.getElementById('editPairMentee2').value].filter(Boolean);if(new Set(ids).size!==ids.length){toast('Choose two different mentees.');return}const conflict=ids.some(mid=>pairs.some(other=>other.id!==id&&other.menteeIds.includes(mid)));const mentorConflict=pairs.some(other=>other.id!==id&&other.mentorId===mentorId);if(conflict||mentorConflict){toast('That mentor or mentee is already assigned elsewhere.');return}p.mentorId=mentorId;p.menteeIds=ids;document.getElementById('editPairModal').classList.remove('show');save();toast('Pairing updated successfully.')});
+document.getElementById('confirmDeletePerson').onclick=deletePerson;
+document.getElementById('confirmDisband').onclick=()=>{if(disbandId){pairs=pairs.map(p=>p.id===disbandId?{...p,menteeIds:[]}:p).filter(p=>p.menteeIds.length);disbandId=null;document.getElementById('confirmModal').classList.remove('show');save();toast('Pairing disbanded.')}}; 
+function applyTheme(theme){const dark=theme==='dark';document.documentElement.dataset.theme=dark?'dark':'light';const button=document.getElementById('themeToggle');if(button){button.textContent=dark?'☀️ Light mode':'🌙 Dark mode';button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');button.setAttribute('aria-pressed',String(dark));}const meta=document.querySelector('meta[name=theme-color]');if(meta)meta.content=dark?'#0d1523':'#101a2b';}
+function toggleTheme(){const next=document.documentElement.dataset.theme==='dark'?'light':'dark';localStorage.setItem('buddy_theme_v1',next);applyTheme(next);}
+document.getElementById('themeToggle').addEventListener('click',toggleTheme);
+applyTheme(localStorage.getItem('buddy_theme_v1')||'light');
+document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({people,pairs,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='buddy-system-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported.')};
+load();render();
+</script>
+</body></html>
